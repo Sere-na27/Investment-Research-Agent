@@ -138,7 +138,7 @@ const ResearchPage = () => {
           )}
         </div>
       )}
-s
+
       {!isLoading && !researchData && (
         <EmptyState
           icon={Search}
