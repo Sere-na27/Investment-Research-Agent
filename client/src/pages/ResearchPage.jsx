@@ -100,11 +100,20 @@ const ResearchPage = () => {
   });
 
   const handleSearch = ({ description, symbol }) => {
-    if (isGenerating) return;
-    searchTriggered.current = true;
-    researchMutation.mutate({ query: description, ticker: symbol });
-  };
+  console.log("Search Data:", {
+    description,
+    symbol,
+  });
 
+  if (isGenerating) return;
+
+  searchTriggered.current = true;
+
+  researchMutation.mutate({
+    query: description,
+    ticker: symbol,
+  });
+};
   const isFetchingSaved = loadingSaved && !researchData && !!id;
   const isLoading = isGenerating || isFetchingSaved;
 
@@ -129,7 +138,7 @@ const ResearchPage = () => {
           )}
         </div>
       )}
-
+s
       {!isLoading && !researchData && (
         <EmptyState
           icon={Search}
@@ -140,9 +149,9 @@ const ResearchPage = () => {
 
       {researchData && !isLoading && (
         <div className="space-y-8">
-          {(stockQuote || researchData.stockData) && (
-            <StockInfo data={stockQuote || researchData.stockData} />
-          )}
+        {(stockQuote || researchData.stockData) && (
+  <StockInfo data={stockQuote || researchData.stockData} />
+)}
           {researchData.ticker && <StockChart symbol={researchData.ticker} />}
           <ResearchReport
             report={researchData.report}
